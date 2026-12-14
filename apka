@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LumeFinder</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #171717;
+      padding-bottom: 85px;
+    }
+
+    header {
+      padding: 22px 6%;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #7755a6;
+    }
+
+    .hero {
+      padding: 45px 6% 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 6vw, 48px);
+      letter-spacing: -2px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #777;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .search {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #eee;
+      background: #f7f7f7;
+      border-radius: 9px;
+      font-size: 15px;
+    }
+
+    main {
+      padding: 10px 6%;
+    }
+
+    .section-title {
+      font-size: 22px;
+      margin: 25px 0 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .product {
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .product img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f2f2f2;
+    }
+
+    .product h3 {
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .product p {
+      color: #777;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .price {
+      font-weight: bold;
+      margin-top: 8px;
+      font-size: 15px;
+    }
+
+    .panel {
+      display: none;
+      padding: 25px 0;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel p {
+      color: #666;
+      line-height: 1.6;
+      margin: 12px 0;
+    }
+
+    .field {
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      background: white;
+    }
+
+    .primary {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 8px;
+      background: #171717;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .result {
+      background: #f5f5f5;
+      padding: 18px;
+      border-radius: 8px;
+      margin-top: 15px;
+      display: none;
+      line-height: 1.6;
+    }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: white;
+      border-top: 1px solid #eee;
+      display: flex;
+      justify-content: space-around;
+      padding: 13px 3%;
+      z-index: 5;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: #777;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    nav button.active {
+      color: #171717;
+      font-weight: bold;
+    }
+
+    @media (min-width: 750px) {
+      .products {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      main, .hero {
+        padding-left: 10%;
+        padding-right: 10%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Lume<span>Finder</span></div>
+  <div>PL</div>
+</header>
+
+<section class="hero">
+  <h1>Znajdź coś wyjątkowego.</h1>
+  <p>Odkrywaj ubrania, poznawaj ich wartość i szukaj najlepszych okazji.</p>
+  <input class="search" id="search" placeholder="Szukaj marki lub ubrania...">
+</section>
+
+<main>
+  <section class="panel active" id="home">
+    <h2 class="section-title">Wybrane inspiracje</h2>
+
+    <div class="products" id="products">
+      <article class="product" data-name="Adidas vintage bluza">
+        <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600" alt="Ubrania vintage">
+        <h3>Adidas Vintage</h3>
+        <p>Styl sportowy</p>
+        <div class="price">Inspiracja cenowa</div>
+      </article>
+
+      <article class="product" data-name="Ralph Lauren koszula">
+        <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600" alt="Koszula">
+        <h3>Ralph Lauren</h3>
+        <p>Klasyka</p>
+        <div class="price">Inspiracja cenowa</div>
+      </article>
+
+      <article class="product" data-name="Nike vintage">
+        <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600" alt="Obuwie">
+        <h3>Nike Vintage</h3>
+        <p>Streetwear</p>
+        <div class="price">Inspiracja cenowa</div>
+      </article>
+
+      <article class="product" data-name="Jeans vintage">
+        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600" alt="Jeansy">
+        <h3>Vintage Denim</h3>
+        <p>Denim</p>
+        <div class="price">Inspiracja cenowa</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel" id="valuation">
+    <h2 class="section-title">Wycena ubrania</h2>
+    <p>Podaj informacje o ubraniu, aby przygotować wstępną wycenę.</p>
+    <input class="field" id="brand" placeholder="Marka, np. Adidas">
+    <input class="field" id="item" placeholder="Rodzaj ubrania, np. bluza">
+    <select class="field" id="condition">
+      <option value="bardzo dobry">Stan bardzo dobry</option>
+      <option value="dobry">Stan dobry</option>
+      <option value="widoczne ślady">Widoczne ślady użytkowania</option>
+    </select>
+    <button class="primary" onclick="estimate()">Przygotuj wycenę</button>
+    <div class="result" id="result"></div>
+    <p>To demonstracja formularza, nie rzeczywista wycena AI ani analiza cen sprzedaży.</p>
+  </section>
+
+  <section class="panel" id="shops">
+    <h2 class="section-title">Znajdź lumpeks</h2>
+    <p>Odkrywaj sklepy z odzieżą używaną w swojej okolicy.</p>
+    <input class="field" id="city" value="Zielona Góra" placeholder="Miasto">
+    <button class="primary" onclick="findShops()">Szukaj sklepów</button>
+  </section>
+
+  <section class="panel" id="drops">
+    <h2 class="section-title">Hot Drops</h2>
+    <p>Nowe dostawy i ciekawe znaleziska. Informacje będą dodawane po ich potwierdzeniu.</p>
+    <p>Brak potwierdzonych dostaw do wyświetlenia.</p>
+  </section>
+
+  <section class="panel" id="profile">
+    <h2 class="section-title">Twój profil</h2>
+    <p>Twoje zapisane znaleziska i ustawienia pojawią się tutaj.</p>
+  </section>
+</main>
+
+<nav>
+  <button class="active" onclick="showPanel('home', this)">Start</button>
+  <button onclick="showPanel('valuation', this)">Wycena</button>
+  <button onclick="showPanel('shops', this)">Lumpeksy</button>
+  <button onclick="showPanel('drops', this)">Hot Drops</button>
+  <button onclick="showPanel('profile', this)">Profil</button>
+</nav>
+
+<script>
+  function showPanel(id, button) {
+    document.querySelectorAll('.panel').forEach(panel => {
+      panel.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('nav button').forEach(btn => {
+      btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.getElementById('search').addEventListener('input', function() {
+    const query = this.value.toLowerCase();
+
+    document.querySelectorAll('.product').forEach(product => {
+      product.style.display =
+        product.dataset.name.toLowerCase().includes(query) ? '' : 'none';
+    });
+  });
+
+  function estimate() {
+    const brand = document.getElementById('brand').value.trim();
+    const item = document.getElementById('item').value.trim();
+    const condition = document.getElementById('condition').value;
+    const result = document.getElementById('result');
+
+    if (!brand || !item) {
+      result.style.display = 'block';
+      result.textContent = 'Uzupełnij markę i rodzaj ubrania.';
+      return;
+    }
+
+    result.style.display = 'block';
+    result.textContent =
+      'Zebrano dane: ' + brand + ', ' + item +
+      '. Stan: ' + condition +
+      '. Moduł rzeczywistej analizy cen zostanie dodany w kolejnej wersji.';
+  }
+
+  function findShops() {
+    const city = document.getElementById('city').value.trim();
+    if (!city) return;
+
+    window.open(
+      'https://www.google.com/maps/search/' +
+      encodeURIComponent('lumpeksy second hand ' + city),
+      '_blank'
+    );
+  }
+</script>
+
+</body>
+</html>
